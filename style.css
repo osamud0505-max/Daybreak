@@ -1330,3 +1330,16 @@ body.twilight .month-key { color: rgba(255, 255, 255, .85); }
 .day-list { margin: 4px 0 8px; padding-left: 20px; font-size: .93rem; }
 .day-list li { margin: 3px 0; }
 .day-list.left { color: var(--ink-soft); }
+
+/* =================== MEAL PICKER =================== */
+.meal-pick {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin: 0 0 14px;
+  border-radius: 99px; background: var(--row-panel); border: 1px solid var(--frame-soft);
+}
+.meal-pick button {
+  font: inherit; font-family: var(--round); font-weight: 700; font-size: .9rem; color: var(--label);
+  padding: 9px 4px; border: 0; border-radius: 99px; background: none; cursor: pointer;
+  transition: background .25s ease, color .25s ease;
+}
+.meal-pick button.on { background: var(--magic); color: #fff; box-shadow: 0 0 12px var(--glow); }
+#meal .meal-save { top: 74px; }

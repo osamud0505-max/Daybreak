@@ -352,6 +352,15 @@
 
   // ---------- meals ----------
   const mealNow = () => { const m = nowMins(); return m < 630 ? "breakfast" : m < 930 ? "lunch" : "dinner"; };
+  // The meal you picked in the Meals tab (Breakfast / Lunch / Dinner); otherwise the one coming up.
+  let mealChoice = null, mealChoiceDay = null;
+  const chosenMeal = () => (mealChoice && mealChoiceDay === todayKey() ? mealChoice : mealNow());
+  document.querySelectorAll(".meal-pick button").forEach((b) => b.addEventListener("click", () => {
+    mealChoice = b.dataset.meal; mealChoiceDay = todayKey();
+    missingMode = false; picked = new Set();
+    $("mealBody").hidden = true; $("mealName").setAttribute("aria-expanded", "false");
+    renderMeal();
+  }));
   const hash = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   // "I don't have everything": ingredients you're missing today are left out of the suggestions.
   const STOP = new Set("a an of the to some few handful handfuls cup cups tbsp tsp tablespoon tablespoons teaspoon teaspoons slice slices small large big medium pinch can cans tin tins g kg ml l piece pieces diced chopped sliced minced fresh cooked ripe whole half x".split(" "));
@@ -371,7 +380,7 @@
   const savedList = () => (Array.isArray(state.saved) ? state.saved : (state.saved = []));
   const isSaved = (name) => savedList().includes(name);
   function currentRecipe() {
-    const meal = mealNow();
+    const meal = chosenMeal();
     const list = recipes[meal] || [];
     if (!list.length) return { meal, recipe: null };
     const k = `${todayKey()}-${meal}`;
@@ -389,6 +398,10 @@
     $("meal").hidden = !recipe;
     if (!recipe) return;
     $("mealLabel").textContent = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Tonight's dinner" }[meal];
+    document.querySelectorAll(".meal-pick button").forEach((b) => {
+      const on = b.dataset.meal === meal;
+      b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on));
+    });
     $("mealTime").textContent = `· ${recipe.time}`;
     $("mealName").textContent = recipe.name;
     const fav = isSaved(recipe.name);
@@ -440,7 +453,7 @@
     const items = savedList().map(findRecipe).filter(Boolean);
     $("savedEmpty").hidden = items.length > 0;
     const open = new Set([...box.querySelectorAll("details[open]")].map((d) => d.dataset.name));
-    const now = mealNow();
+    const now = chosenMeal();
     box.replaceChildren(...items.map(({ meal, r }) => {
       const d = el("details", { className: "saved-item" });
       d.dataset.name = r.name;
@@ -491,7 +504,7 @@
   });
   $("missClear").addEventListener("click", () => { delete state.meal[missingKey()]; save(); renderMeal(); });
   $("mealMade").addEventListener("click", () => {
-    const id = MEAL_TASK[mealNow()];
+    const id = MEAL_TASK[chosenMeal()];
     if (!isDone(id, todayKey())) { sparkle($("mealMade")); toggle(id); }
   });
 

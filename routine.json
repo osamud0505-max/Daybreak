@@ -113,25 +113,6 @@
       "quiet": true
     },
     {
-      "id": "plan",
-      "name": "Set today's one thing",
-      "push": "What's the one thing that makes today a win? Write it down.",
-      "icon": "star",
-      "anchor": "wake",
-      "offset": 130,
-      "dur": 5,
-      "quiet": true
-    },
-    {
-      "id": "school",
-      "name": "School work",
-      "push": "School block. Phone in another room, start with the smallest task.",
-      "icon": "book",
-      "anchor": "wake",
-      "offset": 140,
-      "until": "14:00"
-    },
-    {
       "id": "lunch",
       "name": "Make + eat lunch",
       "push": "Lunch time. Eat something real, not just a snack. Aligners out, then brush and put them back in within 30 minutes.",
@@ -180,21 +161,6 @@
       "dur": 60
     },
     {
-      "id": "gym-prep",
-      "days": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "name": "Get ready + go to the gym",
-      "push": "Gym in 30 minutes. Pack water, shoes, headphones and head out.",
-      "icon": "dumbbell",
-      "time": "20:30",
-      "dur": 30
-    },
-    {
       "id": "gaming",
       "time": "20:30",
       "dur": 60,
@@ -208,7 +174,7 @@
     },
     {
       "id": "gym",
-      "name": "Gym, then home",
+      "name": "Gym",
       "days": [
         0,
         1,
@@ -216,12 +182,10 @@
         3,
         4
       ],
-      "push": "Gym. Pack the bag and go. Tonight's plan is in Daybreak.",
-      "priority": "high",
+      "push": "Gym time. Grab water and headphones and go. Tonight's plan is in Daybreak.",
       "icon": "dumbbell",
       "time": "21:00",
-      "dur": 80,
-      "quiet": true
+      "dur": 80
     },
     {
       "id": "stretch",
@@ -261,16 +225,6 @@
       "anchor": "lightsOut",
       "offset": -20,
       "dur": 10,
-      "quiet": true
-    },
-    {
-      "id": "tomorrow",
-      "name": "Check-in + tomorrow's one thing",
-      "push": "Evening check-in, then pick tomorrow's one thing.",
-      "icon": "thought",
-      "anchor": "lightsOut",
-      "offset": -7,
-      "dur": 5,
       "quiet": true
     },
     {
